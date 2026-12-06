@@ -29,6 +29,41 @@ const count=fid=>outings.filter(o=>o.attendees.includes(fid)).length;
 function msg(s){$("#status").textContent=s||""}
 function modal(s){$("#modal").innerHTML=s;$("#modalbg").style.display="flex"}
 function closeModal(){$("#modalbg").style.display="none"}
+ sb.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    modal(`
+      <h2>Set New Password</h2>
+      <form id="recoveryForm">
+        <label>New Password</label>
+        <input name="password" type="password" minlength="6" required>
+        <div class="modalfoot">
+          <button type="submit">Save Password</button>
+        </div>
+      </form>
+    `);
+  }
+});
+
+$("#modal").addEventListener("submit", async e => {
+  if (e.target.id !== "recoveryForm") return;
+  e.preventDefault();
+
+  const password = new FormData(e.target).get("password");
+  const { error } = await sb.auth.updateUser({ password });
+
+  if (error) {
+    msg(error.message);
+    return;
+  }
+
+  closeModal();
+  msg("Password updated successfully!");
+  const { data } = await sb.auth.getUser();
+  user = data.user;
+  isAdmin = true;
+  syncRole();
+  await load();
+});
 $("#modalbg").onclick=e=>{if(e.target.id==="modalbg")closeModal()};
 function syncRole(){ $("#role").textContent=isAdmin?"Administrator":"Public viewer";$("#loginBtn").classList.toggle("hidden",isAdmin);$("#logoutBtn").classList.toggle("hidden",!isAdmin);$("#addBtn").classList.toggle("hidden",!isAdmin); }
 async function load(){
