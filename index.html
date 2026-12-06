@@ -17,7 +17,7 @@ main{padding:30px;max-width:1450px;width:100%;margin:auto}.top{display:flex;just
 <main><header class="top"><div><div class="eyebrow">YOUR CIRCLE, YOUR MEMORIES</div><h1 id="title">Dashboard</h1><div class="muted" id="subtitle">All your people, outings and memories in one place.</div></div><div class="actions"><span id="role" class="muted">Public viewer</span><button id="loginBtn" class="ghost">Admin login</button><button id="logoutBtn" class="ghost hidden">Log out</button><button id="addBtn" class="hidden">＋ Add</button></div></header><section id="view"><div class="empty">Loading Our Circle…</div></section><div class="status" id="status"></div></main></div>
 <div class="modalbg" id="modalbg"><div class="modal" id="modal"></div></div>
 <script>
-const SUPABASE_URL="https://mtswqhknoeluxkcewvqp.supabase.co/rest/v1/";
+const SUPABASE_URL="https://mtswqhknoeluxkcewvqp.supabase.co";
 const SUPABASE_ANON_KEY="sb_publishable_eqIxRopj42UCJx_nxKgiEA_PETVfltq";
 const configured=!SUPABASE_URL.startsWith("YOUR_")&&!SUPABASE_ANON_KEY.startsWith("YOUR_");
 const sb=configured?supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
